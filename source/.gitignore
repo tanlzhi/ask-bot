@@ -1,0 +1,7 @@
+.env
+.venv/
+data/
+imports/
+__pycache__/
+.pytest_cache/
+*.sqlite3*

@@ -1,0 +1,4 @@
+{"question":"票找不到","intent":"invoice.download","authorized":true,"resolved":true,"approved":true}
+{"question":"票去哪了","intent":"invoice.download","authorized":true,"resolved":true,"approved":true}
+{"question":"啥时候寄出来","intent":"shipping.time","authorized":true,"resolved":true,"approved":true}
+{"question":"不想要了怎么寄回去","intent":"return.apply","authorized":true,"resolved":true,"approved":true}

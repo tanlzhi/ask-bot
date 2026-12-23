@@ -1,0 +1,28 @@
+services:
+  ask:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${ASK_PORT:-8000}:8000"
+    environment:
+      SEED_DEMO: "${SEED_DEMO:-1}"
+      COOKIE_SECURE: "${COOKIE_SECURE:-0}"
+      MODEL_BASE_URL: "${MODEL_BASE_URL:-}"
+      MODEL_NAME: "${MODEL_NAME:-}"
+      MODEL_API_KEY: "${MODEL_API_KEY:-}"
+    volumes:
+      - ask-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health',timeout=3).read()"]
+      interval: 15s
+      start_period: 10s
+      timeout: 5s
+      retries: 3
+volumes:
+  ask-data:

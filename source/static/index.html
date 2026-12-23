@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>小问 · AskBot 在线客服</title>
+  <link rel="icon" href="/static/ask.svg">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M9 19H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-4l-5 3v-3"/><path d="M8 10h8M8 14h5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h12"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 4 5v7q0 6 8 10 8-4 8-10V5ZM9 12l2 2 5-5"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><path d="M3 13v-2a9 9 0 0 1 18 0v6q0 4-5 4h-4"/><rect x="3" y="11" width="4" height="7" rx="2"/><rect x="17" y="11" width="4" height="7" rx="2"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M5 3h14v18l-4-2.5-3 2.5-3-2.5L5 21ZM9 8h6m-6 5h4"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M4 17H2V5h13v12H8m7-9h4l3 5v4h-2m-5 0h1M2 9h6"/><circle cx="6" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-return" viewBox="0 0 24 24"><path d="M4 9h11a6 6 0 0 1 0 12h-4M9 4 4 9l5 5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+  </svg>
+  <button id="shade" hidden aria-label="收起对话列表"></button>
+  <aside id="side">
+    <div class="brand"><span><svg><use href="#i-chat"/></svg></span>AskBot</div>
+    <button id="new"><svg><use href="#i-plus"/></svg>新建对话</button>
+    <h2>最近对话</h2>
+    <nav id="sessions" aria-label="最近对话"></nav>
+    <button id="privacy"><svg><use href="#i-shield"/></svg>隐私与使用说明<svg><use href="#i-next"/></svg></button>
+  </aside>
+  <main>
+    <header>
+      <button id="menu" aria-label="对话列表"><svg><use href="#i-menu"/></svg></button>
+      <strong>在线客服</strong><span id="state">连接中</span>
+      <button id="handoff" disabled><svg><use href="#i-help"/></svg>转人工</button>
+    </header>
+    <section id="scroll">
+      <div id="welcome" hidden>
+        <img width="112" height="98" src="/static/ask.svg" alt="">
+        <h1>你好，我是<span>小问</span></h1>
+        <p id="intro">很高兴为你服务，今天想了解什么？</p>
+        <div id="shortcuts"></div>
+      </div>
+      <div id="messages" role="log" aria-label="聊天记录"></div>
+    </section>
+    <footer>
+      <div id="error" role="alert" hidden><span></span><button id="retry">重试</button></div>
+      <form id="form">
+        <textarea aria-label="输入问题" rows="2" maxlength="500" placeholder="请输入你的问题…" disabled></textarea>
+        <div class="actions"><small id="hint">Enter 发送，Shift + Enter 换行</small><span id="counter">0 / 500</span>
+          <button id="send" aria-label="发送" disabled><svg><use href="#i-send"/></svg></button>
+        </div>
+      </form>
+      <p id="notice">请勿发送密码、验证码或个人敏感信息</p>
+    </footer>
+  </main>
+  <dialog>
+    <button id="dismiss" aria-label="关闭"><svg><use href="#i-close"/></svg></button>
+    <h2></h2><small></small><p></p>
+  </dialog>
+</body>
+</html>
